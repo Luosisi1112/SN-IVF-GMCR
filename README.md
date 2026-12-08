@@ -114,20 +114,20 @@ Stores calculation results and parameter comparison experiment data of the SN–
 |------|-------------|
 | `heterogeneous_gmcr_results.xlsx` | SN–IVF–GMCR calculation results |
 
-### Strategic attitudes Parameter Comparison Experiments ($\sigma_k$)
+### Experiment settings
 
-| Parameter Value | Result File |
-|----------------|-------------|
-| $\sigma_k$=0 | `Comparative_experiment_sigma0.xlsx` |
-| $\sigma_k$=0.5 | `heterogeneous_gmcr_results.xlsx`|
-| $\sigma_k$=1 | `Comparative_experiment_sigma1.xlsx` |
+These results use the revised Eq. (7) normalization, with a denominator of 2√[m(m−1)] for the full-matrix Frobenius norms. The seven scenarios use the same newly optimized consensus matrices, social network inputs, and reachability matrices. The manufacturer and retailer optimizations returned matrices with positive final objective values.
 
-### Threshold Parameter Comparison Experiments ($\tau_k$)
+The baseline uses α = θ = η = τ = 0.5. Vary θ only for the behavioral comparison, and vary τ only for threshold sensitivity. The program classifies opponents as conservative when their compatibility score is at least θ.
 
-| Parameter Value | Result File |
-|----------------|-------------|
-| $\tau_k$=3 | `Comparative_experiment_threshold3.xlsx` |
-| $\tau_k$=4 | `Comparative_experiment_threshold4.xlsx` |
-| $\tau_k$=5 | `heterogeneous_gmcr_results.xlsx` |
-| $\tau_k$=6 | `Comparative_experiment_threshold6.xlsx` |
-| $\tau_k$=7 | `Comparative_experiment_threshold7.xlsx` |
+| Scenario | θ | τ | Result file |
+|---|---:|---:|---|
+| Heterogeneous baseline | 0.5 | 0.5 | heterogeneous_gmcr_results.xlsx |
+| All-conservative | 0.0 | 0.5 | Comparative_experiment_theta0.xlsx |
+| All-aggressive | 1.0 | 0.5 | Comparative_experiment_theta1.xlsx |
+| Threshold sensitivity | 0.5 | 0.3 | Comparative_experiment_threshold3.xlsx |
+| Threshold sensitivity | 0.5 | 0.4 | Comparative_experiment_threshold4.xlsx |
+| Threshold sensitivity | 0.5 | 0.6 | Comparative_experiment_threshold6.xlsx |
+| Threshold sensitivity | 0.5 | 0.7 | Comparative_experiment_threshold7.xlsx |
+
+See [equilibria_summary.csv](heterogeneous_gmcr_output/equilibria_summary.csv) for equilibrium state lists and counts under each stability criterion.
