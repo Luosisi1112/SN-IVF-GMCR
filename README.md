@@ -2,7 +2,7 @@
 
 The [forward data](Forward_data/README.txt) reproduce the seven scenarios for a modeled supply chain conflict. Start with [member consensus](Forward_data/06_members.csv), [individual stability](Forward_data/10_stability.csv) and [joint equilibria](Forward_data/11_equilibria.csv). State labels run from s1 to s23.
 
-The case uses illustrative judgments. The intervals do not establish the positions of the named firms. The [input file](Forward_data/01_inputs.csv) distinguishes raw from analysis-ready entries. The upper triangle is retained and the reverse interval is [1 − u, 1 − l]. The [change log](Forward_data/02_reconstructed.csv) lists all 132 reconstructed pairs.
+The seven preference matrices are inputs to the analysis. They do not by themselves establish the positions of the named firms. The [input file](Forward_data/01_inputs.csv) distinguishes raw from analysis-ready entries. The upper triangle is retained and the reverse interval is [1 − u, 1 − l]. The [change log](Forward_data/02_reconstructed.csv) lists all 132 reconstructed pairs.
 
 ---
 

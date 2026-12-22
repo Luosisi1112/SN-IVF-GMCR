@@ -3,7 +3,7 @@ Use state order s1 to s23. Rows of the interval matrices give the state being
 evaluated relative to the column state. O1 to O8 are the options in Section 5.
 The 01 file contains original and analysis-ready intervals. File 02 lists
 the 132 reverse entries reconstructed by Eq. (3). The comparison rule retains
-i < j. Raw judgments are modeled case data. The change log is a record of the
+i < j. Raw judgments are case inputs. The change log is a record of the
 processing convention and does not authenticate any company's preference.
 The row actor assesses the column actor in file 03. Actor self-evaluations
 are shown before exclusion. For each group, beta and gamma are both 0.5.
