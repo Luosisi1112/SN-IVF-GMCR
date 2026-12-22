@@ -1,14 +1,17 @@
-# GMCR Project Data File Structure Documentation
+# SN–IVF–GMCR forward analysis
 
-This document provides a detailed introduction to the data files in the SN–IVF–GMCR project.
+The [forward data](Forward_data/README.txt) reproduce the seven scenarios for a modeled supply chain conflict. Start with [member consensus](Forward_data/06_members.csv), [individual stability](Forward_data/10_stability.csv) and [joint equilibria](Forward_data/11_equilibria.csv). State labels run from s1 to s23.
+
+The case uses illustrative judgments. The intervals do not establish the positions of the named firms. The [input file](Forward_data/01_inputs.csv) distinguishes raw from analysis-ready entries. The upper triangle is retained and the reverse interval is [1 − u, 1 − l]. The [change log](Forward_data/02_reconstructed.csv) lists all 132 reconstructed pairs.
 
 ---
 
 ## Directory Structure Overview
 
 ```
-SN–IVF–GMCR-data/
-├── data/                              # Raw input data
+SN-IVF-GMCR/
+├── Forward_data/                      # Tabular supplement (11 CSV files and a data dictionary)
+├── data/                              # Analysis inputs
 ├── consensus_model_output/             # Consensus model calculation results
 ├── feasible_and_reachable_sets_output/ # Feasible set and reachable set analysis
 └── heterogeneous_gmcr_output/         # SN–IVF–GMCR comparison experiments
@@ -16,29 +19,33 @@ SN–IVF–GMCR-data/
 
 ---
 
-## 1. data/ - Raw Input Data
+## 1. data/ - Analysis Inputs
 
 Stores input data files for the SN–IVF–GMCR model, including decision-makers' preference information and social network relationship data.
 
 | File | Format | Description |
 |------|--------|-------------|
-| `preferences.xlsx` | Excel | Preference evaluation data of decision-makers for different states |
-| `social_matrices_CDM.csv` | CSV | Social network matrices of Compound Decision-Makers (CDM), including trust, distrust, and interaction frequency information |
-| `social_matrices_DMs.csv` | CSV | Social network matrices data among Compound Decision-Makers |
+| `processed_preferences.xlsx` | Excel | Preference evaluation data of decision-makers for different states |
+| `social_matrices_CDM.csv` | CSV | Directed evaluations among G, M and R |
+| `social_matrices_DMs.csv` | CSV | Internal networks for the members of M and R |
 
 ---
 
 ## 2. consensus_model_output/ - Consensus Model Output
 
-Stores calculation results and visualizations of the consensus reaching model, documenting the process of different compound decision-makers reaching consensus through social network analysis.
+Stores calculation results and visualizations of the consensus reaching model, documenting the process of different composite decision-makers reaching consensus through social network analysis.
+
+The denominator of Eq. (7) is 2√[m(m−1)] for the sum of the two full Frobenius norms. Both threshold coefficients are 0.5. Each member's CES is the mean incoming evaluation with self-evaluations excluded. Weights are normalized CES values and stay fixed. The legacy workbook column 信任得分 TS in 成员共识 contains CES, not the pairwise trust score TS.
+
+Lexicographic optimization first minimizes CES-weighted shortfall F1, then minimizes weighted squared disagreement F2 at the first optimum. M3 and R1 fall short initially. All six meet their thresholds within 1e−10 at the final solution. Stage 2 reduces F2 from 0.007120 to 0.006535 for M and from 0.011772 to 0.011631 for R. Iteration zero marks the start of each stage.
 
 ### Consensus Result Files
 
 | File | Description |
 |------|-------------|
 | `consensus_results_G.xlsx` | Preference data of Government decision-makers (Group G) |
-| `consensus_results_M.xlsx` | Consensus results of Manufacturer group (Group M), containing compound decision-maker consensus results reached by three manufacturers M1, M2, and M3 through social network analysis |
-| `consensus_results_R.xlsx` | Consensus results of Retailer group (Group R), containing compound decision-maker consensus results reached by three retailers R1, R2, and R3 through social network analysis |
+| `consensus_results_M.xlsx` | Consensus results of Manufacturer group (Group M), containing composite decision-maker consensus results reached by three manufacturers M1, M2, and M3 through social network analysis |
+| `consensus_results_R.xlsx` | Consensus results of Retailer group (Group R), containing composite decision-maker consensus results reached by three retailers R1, R2, and R3 through social network analysis |
 
 ### Manufacturer Group Consensus Visualization (consensus_plots_M/)
 
@@ -86,6 +93,8 @@ Stores calculation results and visualizations of the consensus reaching model, d
 
 Stores results of state feasibility analysis and reachability analysis, used to study the possibility of strategy transitions among conflicting parties.
 
+There are 22 continuing states. Only R can terminate cooperation, from any of these 22 states. The merged state s23 has no outgoing moves. The 144 directed arcs comprise 22 for G, 60 for M and 62 for R.
+
 ### State Analysis Files
 
 | File | Description |
@@ -116,9 +125,19 @@ Stores calculation results and parameter comparison experiment data of the SN–
 
 ### Experiment settings
 
-These results use the revised Eq. (7) normalization, with a denominator of 2√[m(m−1)] for the full-matrix Frobenius norms. The seven scenarios use the same newly optimized consensus matrices, social network inputs, and reachability matrices. The manufacturer and retailer optimizations returned matrices with positive final objective values.
+All runs share the same inputs, consensus matrices, feasible states and moves. The benchmark uses α = θ = τ = 0.5. Compatibility κ = α sim + (1 − α) CE. The workbook sheet 兼容性分数矩阵 reports off-diagonal CE and 综合相容度矩阵 reports κ. A party classifies its opponent as conservative if κ ≥ θ. Its strategic attitude σ equals one minus the proportion of aggressive opponents. The legacy eta column records a retained software setting and has no role in this rule. A move qualifies as an improvement if v(destination, origin) > τ. The non-inferiority test uses ≥ in the stated direction.
 
-The baseline uses α = θ = η = τ = 0.5. Vary θ only for the behavioral comparison, and vary τ only for threshold sensitivity. The program classifies opponents as conservative when their compatibility score is at least θ.
+| Scenario | θ | τ | (σG, σM, σR) | Nash | GMR | SMR | SEQ | SSEQ |
+|---|---:|---:|---|---:|---:|---:|---:|---:|
+| baseline | 0.5 | 0.5 | (0, 1, 1) | 3 | 13 | 13 | 6 | 6 |
+| tau_3 | 0.5 | 0.3 | (0, 1, 1) | 1 | 15 | 15 | 15 | 15 |
+| tau_4 | 0.5 | 0.4 | (0, 1, 1) | 1 | 15 | 15 | 12 | 12 |
+| tau_6 | 0.5 | 0.6 | (0, 1, 1) | 15 | 15 | 15 | 15 | 15 |
+| tau_7 | 0.5 | 0.7 | (0, 1, 1) | 17 | 17 | 17 | 17 | 17 |
+| theta_0_all_conservative | 0 | 0.5 | (1, 1, 1) | 4 | 13 | 13 | 4 | 4 |
+| theta_1_all_aggressive | 1 | 0.5 | (0, 0, 0) | 1 | 15 | 15 | 15 | 15 |
+
+Counts include the irreversible exit s23. The three benchmark states common to all five tests are s11, s18 and s23. The two continuing equilibria differ in policy and cost sharing. All three parties favor s11 over s18 in their direct benchmark comparison. This comparison does not measure emissions or welfare.
 
 | Scenario | θ | τ | Result file |
 |---|---:|---:|---|
